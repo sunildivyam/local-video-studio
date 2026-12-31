@@ -1,0 +1,41 @@
+{
+  "id": "pov-micro-story",
+  "name": "POV Micro-Story",
+  "description": "Paced vertical storytime sequence with a POV header badge, rising scene beats, and crisp closing twist.",
+  "category": "Storytelling",
+  "source": "preset",
+  "layout": "pov-micro-story",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 28,
+  "theme": {
+    "backgroundColor": "#0c0a09",
+    "surfaceColor": "#181512",
+    "primaryColor": "#f59e0b",
+    "secondaryColor": "#fb7185",
+    "textColor": "#fafaf9",
+    "mutedColor": "#a8a29e"
+  },
+  "beats": {
+    "hookEndSeconds": 2.5,
+    "coreEndSeconds": 22
+  },
+  "fields": [
+    { "key": "povBadge", "label": "POV Badge", "type": "text", "required": true, "placeholder": "POV: You automated your Friday deploy" },
+    { "key": "scenes", "label": "Story Scenes (one per line)", "type": "list", "required": true, "helperText": "3–5 short beat lines timed across the video" },
+    { "key": "twistText", "label": "Twist / Payoff Line", "type": "multiline", "required": true }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "povBadge": "POV: You built a zero-DB video pipeline",
+    "scenes": [
+      "It's 9:00 PM and tomorrow's Short isn't edited yet.",
+      "You drop a 15-line JSON file into data/inbox/.",
+      "Your local worker wakes up, renders 1080p MP4, and pings your desktop.",
+      "By 9:02 PM, YouTube has it scheduled for 6:00 PM tomorrow."
+    ],
+    "twistText": "You didn't even open a video editor once."
+  }
+}

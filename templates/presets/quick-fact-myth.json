@@ -1,0 +1,38 @@
+{
+  "id": "quick-fact-myth",
+  "name": "Quick Fact vs. Myth",
+  "description": "Rapid-fire myth-busting reel: bold myth card struck out, fact revealed, and backed by a proof metric.",
+  "category": "Education",
+  "source": "preset",
+  "layout": "quick-fact-myth",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 18,
+  "theme": {
+    "backgroundColor": "#090b0f",
+    "surfaceColor": "#141820",
+    "primaryColor": "#ef4444",
+    "secondaryColor": "#22c55e",
+    "textColor": "#f8fafc",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 2,
+    "coreEndSeconds": 13.5
+  },
+  "fields": [
+    { "key": "categoryTag", "label": "Category Tag", "type": "text", "required": true, "placeholder": "MYTH BUSTED • ENGINEERING" },
+    { "key": "mythText", "label": "Myth Statement", "type": "multiline", "required": true },
+    { "key": "factText", "label": "Fact Statement", "type": "multiline", "required": true },
+    { "key": "proofStat", "label": "Proof Stat", "type": "text", "required": true, "placeholder": "0ms DB Latency" }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "categoryTag": "MYTH BUSTED • ARCHITECTURE",
+    "mythText": "Every web automation app needs Postgres and Redis to track jobs.",
+    "factText": "Atomic filesystem renames on local NVMe are transactional queue primitives for single-machine pipelines.",
+    "proofStat": "0 DBs • 100% Portable"
+  }
+}

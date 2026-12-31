@@ -1,0 +1,40 @@
+{
+  "id": "countdown-top-3",
+  "name": "Countdown Top 3 Listicle",
+  "description": "Punchy #3 -> #2 -> #1 vertical listicle with animated counters, concise detail lines, and closing CTA.",
+  "category": "Listicle",
+  "source": "preset",
+  "layout": "countdown-top-3",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 25,
+  "theme": {
+    "backgroundColor": "#090b0e",
+    "surfaceColor": "#14181f",
+    "primaryColor": "#f97316",
+    "secondaryColor": "#38bdf8",
+    "textColor": "#f8fafc",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 2,
+    "coreEndSeconds": 21
+  },
+  "fields": [
+    { "key": "listTitle", "label": "List Title", "type": "text", "required": true, "placeholder": "Top 3 Habits of Fast Shippers" },
+    { "key": "items", "label": "Items (3 items, one per line)", "type": "list", "required": true, "helperText": "Ordered from #3 down to #1 or plain strings" },
+    { "key": "ctaText", "label": "Outro CTA Text", "type": "text", "required": true, "placeholder": "Save this for your next sprint." }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "listTitle": "Top 3 Automation Wins for Creators",
+    "items": [
+      "Template your recurring formats once as JSON",
+      "Batch 7 job files in one sitting into data/inbox/",
+      "Auto-schedule uploads with publishAt in UTC"
+    ],
+    "ctaText": "Save this workflow before your next upload."
+  }
+}

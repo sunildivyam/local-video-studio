@@ -1,0 +1,44 @@
+{
+  "id": "systems-workflow",
+  "name": "Systems Workflow Breakdown",
+  "description": "Animated node-and-arrow architecture breakdown showing how inputs move through an automated system.",
+  "category": "Systems",
+  "source": "preset",
+  "layout": "systems-workflow",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 30,
+  "theme": {
+    "backgroundColor": "#090b0f",
+    "surfaceColor": "#13171f",
+    "primaryColor": "#f59e0b",
+    "secondaryColor": "#22c55e",
+    "textColor": "#f4f6f8",
+    "mutedColor": "#98a2b3"
+  },
+  "beats": {
+    "hookEndSeconds": 2.5,
+    "coreEndSeconds": 24
+  },
+  "fields": [
+    { "key": "title", "label": "Workflow Title", "type": "text", "required": true, "placeholder": "Zero-DB Video Publishing Pipeline" },
+    { "key": "nodes", "label": "Workflow Nodes (one per line)", "type": "list", "required": true, "helperText": "Ordered pipeline steps connected by animated arrows" },
+    { "key": "arrowColor", "label": "Arrow Color", "type": "color", "required": false, "defaultValue": "#f59e0b" },
+    { "key": "resultBadge", "label": "Result Badge", "type": "text", "required": true, "placeholder": "Scheduled on YouTube • 0 Manual Clicks" }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "title": "Zero-DB Video Publishing Pipeline",
+    "nodes": [
+      "Drop job JSON into data/inbox/",
+      "Chokidar claims file atomically",
+      "Validate schema with Zod",
+      "Remotion renders local 1080p MP4",
+      "Silent OAuth2 uploads & sets publishAt"
+    ],
+    "arrowColor": "#f59e0b",
+    "resultBadge": "Scheduled Public Release • Zero Prompts"
+  }
+}

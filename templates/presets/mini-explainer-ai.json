@@ -1,0 +1,45 @@
+{
+  "id": "mini-explainer-ai",
+  "name": "Mini Explainer — AI & Tech",
+  "description": "3-beat vertical mini-explainer breaking down a complex AI or engineering concept into crisp animated steps.",
+  "category": "AI & Tech",
+  "source": "preset",
+  "layout": "mini-explainer-ai",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 25,
+  "theme": {
+    "backgroundColor": "#090b0f",
+    "surfaceColor": "#141820",
+    "primaryColor": "#14b8a6",
+    "secondaryColor": "#f97316",
+    "textColor": "#f4f6f8",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 2.5,
+    "coreEndSeconds": 20
+  },
+  "fields": [
+    { "key": "hook", "label": "Hook (0–2s)", "type": "text", "required": true, "placeholder": "Why does RAG beat fine-tuning for live data?" },
+    { "key": "conceptTitle", "label": "Concept Title", "type": "text", "required": true, "placeholder": "Retrieval-Augmented Generation" },
+    { "key": "steps", "label": "Steps (one per line)", "type": "list", "required": true, "helperText": "3–4 concise steps explaining the mechanism" },
+    { "key": "takeaway", "label": "Payoff Takeaway", "type": "multiline", "required": true, "placeholder": "Ground every answer in fresh local docs without retraining." },
+    { "key": "accentColor", "label": "Accent Color", "type": "color", "required": false, "defaultValue": "#14b8a6" }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "hook": "Why RAG beats fine-tuning for fresh docs",
+    "conceptTitle": "Retrieval-Augmented Generation",
+    "steps": [
+      "Chunk & index your latest markdown files locally",
+      "Embed the user prompt and fetch top-k snippets",
+      "Inject exact citations into the model context",
+      "Stream grounded answers with near-zero hallucinations"
+    ],
+    "takeaway": "Update knowledge in milliseconds—never retrain weights just to fix a doc.",
+    "accentColor": "#14b8a6"
+  }
+}

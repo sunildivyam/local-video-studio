@@ -1,0 +1,45 @@
+{
+  "id": "silent-chart-stat",
+  "name": "Silent Chart Stat",
+  "description": "High-retention silent data visualization with animated bars, source callout, and payoff summary.",
+  "category": "Data & Stats",
+  "source": "preset",
+  "layout": "silent-chart-stat",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 18,
+  "theme": {
+    "backgroundColor": "#0b0d10",
+    "surfaceColor": "#151921",
+    "primaryColor": "#f97316",
+    "secondaryColor": "#38bdf8",
+    "textColor": "#f8fafc",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 2,
+    "coreEndSeconds": 14
+  },
+  "fields": [
+    { "key": "headline", "label": "Headline", "type": "text", "required": true, "placeholder": "Local Rendering Speed vs. Cloud Cold Starts" },
+    { "key": "chartType", "label": "Chart Type (bar | horizontal | comparison)", "type": "text", "required": true, "defaultValue": "bar" },
+    { "key": "dataPoints", "label": "Data Points (label:value per line)", "type": "list", "required": true, "helperText": "Format as Label: 84 or JSON objects {label, value}" },
+    { "key": "sourceLabel", "label": "Source Label", "type": "text", "required": false, "placeholder": "Internal Benchmark • 1080×1920 H.264" },
+    { "key": "takeaway", "label": "Payoff Takeaway", "type": "multiline", "required": true, "placeholder": "Zero upload round-trips cuts short-form turnaround by 3.4×." }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "headline": "Avg Seconds to First Rendered Short",
+    "chartType": "bar",
+    "dataPoints": [
+      { "label": "Local NVMe", "value": 18 },
+      { "label": "Warm Worker", "value": 24 },
+      { "label": "Shared VM", "value": 52 },
+      { "label": "Cold Cloud", "value": 81 }
+    ],
+    "sourceLabel": "Source: Local Studio Bench • 30fps H.264",
+    "takeaway": "Warming one local Chromium bundle saves over a minute per video."
+  }
+}

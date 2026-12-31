@@ -1,0 +1,38 @@
+{
+  "id": "ambient-focus-loop",
+  "name": "Ambient Focus Loop",
+  "description": "Calm study/deep-work loop featuring a breathing halo, live countdown timer overlay, and grounding quote.",
+  "category": "Ambient",
+  "source": "preset",
+  "layout": "ambient-focus-loop",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 30,
+  "theme": {
+    "backgroundColor": "#070b0d",
+    "surfaceColor": "#0f171a",
+    "primaryColor": "#14b8a6",
+    "secondaryColor": "#f59e0b",
+    "textColor": "#f0fdfa",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 2,
+    "coreEndSeconds": 26
+  },
+  "fields": [
+    { "key": "sessionLabel", "label": "Session Label", "type": "text", "required": true, "placeholder": "DEEP WORK • SPRINT 01" },
+    { "key": "timerMinutes", "label": "Timer Minutes", "type": "text", "required": true, "defaultValue": "25" },
+    { "key": "quoteLine", "label": "Quote Line", "type": "multiline", "required": true },
+    { "key": "audioTrack", "label": "Audio Track Label / URL", "type": "text", "required": false, "placeholder": "Soft Rain & Warm Tape Hiss" }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "sessionLabel": "DEEP WORK • UNINTERRUPTED",
+    "timerMinutes": "25",
+    "quoteLine": "Small focused blocks beat scattered marathons every single day.",
+    "audioTrack": "Lo-Fi Rain • 62 BPM"
+  }
+}

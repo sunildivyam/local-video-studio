@@ -1,0 +1,40 @@
+{
+  "id": "code-tip-reel",
+  "name": "Code Tip Reel (Bad vs Good)",
+  "description": "Developer quick tip comparing anti-pattern code against the clean refactor with clear explanation payoff.",
+  "category": "Developer",
+  "source": "preset",
+  "layout": "code-tip-reel",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 20,
+  "theme": {
+    "backgroundColor": "#0a0c10",
+    "surfaceColor": "#141820",
+    "primaryColor": "#22c55e",
+    "secondaryColor": "#ef4444",
+    "textColor": "#f8fafc",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 2,
+    "coreEndSeconds": 15
+  },
+  "fields": [
+    { "key": "headline", "label": "Headline", "type": "text", "required": true, "placeholder": "Stop Using useEffect for Derived State" },
+    { "key": "badCode", "label": "Bad Code", "type": "multiline", "required": true },
+    { "key": "goodCode", "label": "Good Code", "type": "multiline", "required": true },
+    { "key": "language", "label": "Language", "type": "text", "required": true, "defaultValue": "tsx" },
+    { "key": "explanation", "label": "Explanation Payoff", "type": "multiline", "required": true }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "headline": "Stop Using useEffect for Derived State",
+    "badCode": "useEffect(() => setFull(`${first} ${last}`), [first, last]);",
+    "goodCode": "const full = `${first} ${last}`;",
+    "language": "tsx",
+    "explanation": "Compute derived values directly during render to skip extra commits and stale frames."
+  }
+}

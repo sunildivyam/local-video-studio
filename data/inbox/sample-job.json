@@ -1,0 +1,21 @@
+{
+  "jobId": "job-001",
+  "templateId": "code-tip-reel",
+  "createdAt": "2026-12-31T21:30:00+05:30",
+  "inputProps": {
+    "headline": "Stop Using useEffect for Derived State",
+    "badCode": "useEffect(() => setFull(`${first} ${last}`), [first, last]);",
+    "goodCode": "const full = `${first} ${last}`;",
+    "language": "tsx",
+    "explanation": "Compute derived values directly during render."
+  },
+  "youtube": {
+    "title": "Stop Using useEffect Like This! #React #Shorts",
+    "description": "Compute derived state directly during render.",
+    "tags": ["React", "NextJS", "Shorts"],
+    "categoryId": "28",
+    "madeForKids": false,
+    "publishAt": "2027-01-01T18:00:00+05:30",
+    "thumbnailPath": null
+  }
+}

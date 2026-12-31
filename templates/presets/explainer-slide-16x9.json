@@ -1,0 +1,42 @@
+{
+  "id": "explainer-slide-16x9",
+  "name": "Explainer Slide Deck (16:9)",
+  "description": "Widescreen YouTube intro, structured chapter slides with progress indicator, and closing subscribe callout.",
+  "category": "Long-Form",
+  "source": "preset",
+  "layout": "explainer-slide-16x9",
+  "aspectRatio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "durationInSeconds": 45,
+  "theme": {
+    "backgroundColor": "#090b0f",
+    "surfaceColor": "#131720",
+    "primaryColor": "#f97316",
+    "secondaryColor": "#14b8a6",
+    "textColor": "#f8fafc",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 4,
+    "coreEndSeconds": 39
+  },
+  "fields": [
+    { "key": "channelName", "label": "Channel Name", "type": "text", "required": true, "placeholder": "Local Video Studio" },
+    { "key": "episodeTitle", "label": "Episode Title", "type": "text", "required": true, "placeholder": "Building a Zero-Database Video Automation Engine" },
+    { "key": "slides", "label": "Slides (one headline per line or {title, detail})", "type": "list", "required": true },
+    { "key": "outroCta", "label": "Outro CTA", "type": "text", "required": true, "placeholder": "Subscribe for weekly local-first dev workflows." }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "channelName": "Local Video Studio",
+    "episodeTitle": "Zero-DB Automated Publishing in Next.js + Remotion",
+    "slides": [
+      { "title": "01 • Templates as Versioned JSON", "detail": "Store reusable 9:16 and 16:9 manifests cleanly inside templates/presets/ and templates/custom/." },
+      { "title": "02 • Atomic Filesystem Queues", "detail": "Move jobs across inbox → processing → completed/failed with zero database locks or cloud bills." },
+      { "title": "03 • Silent YouTube Scheduling", "detail": "Refresh OAuth2 tokens in the worker and schedule public release timestamps with publishAt." }
+    ],
+    "outroCta": "Drop a job JSON in data/inbox/ and watch it publish."
+  }
+}

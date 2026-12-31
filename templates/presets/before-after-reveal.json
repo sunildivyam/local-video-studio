@@ -1,0 +1,40 @@
+{
+  "id": "before-after-reveal",
+  "name": "Before / After Reveal",
+  "description": "High-contrast split transformation revealing a before state sweeping cleanly into the upgraded after result.",
+  "category": "Transformation",
+  "source": "preset",
+  "layout": "before-after-reveal",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 15,
+  "theme": {
+    "backgroundColor": "#090a0d",
+    "surfaceColor": "#14171d",
+    "primaryColor": "#f97316",
+    "secondaryColor": "#22c55e",
+    "textColor": "#f8fafc",
+    "mutedColor": "#94a3b8"
+  },
+  "beats": {
+    "hookEndSeconds": 2,
+    "coreEndSeconds": 11.5
+  },
+  "fields": [
+    { "key": "hookTitle", "label": "Hook Title", "type": "text", "required": true },
+    { "key": "beforeLabel", "label": "Before Label", "type": "text", "required": true },
+    { "key": "beforeMedia", "label": "Before Media URL or Caption", "type": "mediaUrl", "required": false },
+    { "key": "afterLabel", "label": "After Label", "type": "text", "required": true },
+    { "key": "afterMedia", "label": "After Media URL or Caption", "type": "mediaUrl", "required": false }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "hookTitle": "Manual Editing vs Automated Studio",
+    "beforeLabel": "BEFORE: 45 min per Short",
+    "beforeMedia": "",
+    "afterLabel": "AFTER: 1 JSON file → Scheduled",
+    "afterMedia": ""
+  }
+}
