@@ -18,6 +18,8 @@ export interface DynamicTemplateCompositionProps {
 
 const FONT_STACK =
   '"Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const DEVANAGARI_FONT_STACK =
+  'var(--font-noto-devanagari), "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", "Nirmala UI", "Inter", sans-serif';
 const MONO_STACK =
   '"JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace';
 
@@ -121,6 +123,76 @@ function asSlides(value: unknown): SlideItem[] {
     { title: "01 • Input Manifest", detail: "Define reusable scenes as pure JSON." },
     { title: "02 • Local Render", detail: "Frame-accurate MP4 output via Remotion." },
     { title: "03 • Scheduled Publish", detail: "Upload directly with publishAt UTC." },
+  ];
+}
+
+interface RashiEntry {
+  rashi: string;
+  symbol: string;
+  prediction: string;
+  luckyColor: string;
+  luckyNumber: string;
+  rating: string;
+}
+
+const DEFAULT_RASHI_SYMBOLS = [
+  "♈",
+  "♉",
+  "♊",
+  "♋",
+  "♌",
+  "♍",
+  "♎",
+  "♏",
+  "♐",
+  "♑",
+  "♒",
+  "♓",
+];
+
+function asRashiEntries(value: unknown): RashiEntry[] {
+  if (Array.isArray(value)) {
+    const parsed = value
+      .map((item, idx) => {
+        if (item && typeof item === "object") {
+          const obj = item as Record<string, unknown>;
+          return {
+            rashi: asString(obj.rashi, `राशि ${idx + 1}`),
+            symbol: asString(
+              obj.symbol,
+              DEFAULT_RASHI_SYMBOLS[idx % DEFAULT_RASHI_SYMBOLS.length],
+            ),
+            prediction: asString(obj.prediction, ""),
+            luckyColor: asString(obj.luckyColor, "सुनहरा"),
+            luckyNumber: asString(obj.luckyNumber, String((idx % 9) + 1)),
+            rating: asString(obj.rating, "4/5"),
+          };
+        }
+        if (typeof item === "string" && item.trim()) {
+          const parts = item.split("|").map((s) => s.trim());
+          return {
+            rashi: parts[0] || `राशि ${idx + 1}`,
+            symbol: DEFAULT_RASHI_SYMBOLS[idx % DEFAULT_RASHI_SYMBOLS.length],
+            prediction: parts[1] || item.trim(),
+            luckyColor: parts[2] || "सुनहरा",
+            luckyNumber: parts[3] || String((idx % 9) + 1),
+            rating: parts[4] || "4/5",
+          };
+        }
+        return null;
+      })
+      .filter((entry): entry is RashiEntry => entry !== null);
+    if (parsed.length > 0) return parsed;
+  }
+  return [
+    {
+      rashi: "मेष राशि",
+      symbol: "♈",
+      prediction: "आत्मविश्वास बढ़ेगा और कार्यक्षेत्र में नई जिम्मेदारियां मिलेंगी।",
+      luckyColor: "लाल",
+      luckyNumber: "9",
+      rating: "4/5",
+    },
   ];
 }
 
@@ -1130,6 +1202,388 @@ export const DynamicTemplateComposition: React.FC<DynamicTemplateCompositionProp
               <span>{width}×{height} • {fps}fps</span>
             </div>
             <RetentionChrome accent={theme.primaryColor} muted={theme.mutedColor} beatLabel={beatLabel} progress={progress} width={width} />
+          </AbsoluteFill>
+        );
+      }
+
+      case "daily-rashifal-hindi": {
+        const rashiyan = asRashiEntries(p.rashiyan);
+        const total = Math.max(1, rashiyan.length);
+        const coreDuration = Math.max(1, coreEndFrame - hookEndFrame);
+        const framesPerRashi = coreDuration / total;
+        const activeIdx = Math.min(
+          total - 1,
+          Math.max(0, Math.floor((frame - hookEndFrame) / Math.max(1, framesPerRashi))),
+        );
+        const activeStartFrame = hookEndFrame + Math.floor(activeIdx * framesPerRashi);
+        const cardLocalFrame = Math.max(0, frame - activeStartFrame);
+        const cardEnter = spring({
+          frame: cardLocalFrame,
+          fps,
+          config: { damping: 16, stiffness: 120, mass: 0.8 },
+        });
+        const currentRashi = rashiyan[activeIdx];
+        const inIntro = frame < hookEndFrame;
+        const hindiBeatLabel = inIntro
+          ? "शुभ आरंभ"
+          : isPayoff
+            ? "महाउपाय"
+            : `राशि ${activeIdx + 1}/${total}`;
+        const haloRotation = (frame * 0.25) % 360;
+        const haloPulse = 1 + Math.sin(frame * 0.05) * 0.035;
+
+        return (
+          <AbsoluteFill
+            style={{
+              ...wrapperStyle,
+              fontFamily: DEVANAGARI_FONT_STACK,
+              background: `radial-gradient(circle at 50% 24%, rgba(245,158,11,0.16) 0%, ${theme.backgroundColor} 62%)`,
+              padding: "96px 68px 88px",
+            }}
+          >
+            {/* Decorative sacred-geometry halo ring */}
+            <div
+              style={{
+                position: "absolute",
+                top: inIntro ? 360 : 120,
+                left: "50%",
+                width: inIntro ? 720 : 520,
+                height: inIntro ? 720 : 520,
+                borderRadius: 999,
+                border: "2px dashed rgba(245,158,11,0.22)",
+                transform: `translateX(-50%) rotate(${haloRotation}deg) scale(${haloPulse})`,
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* Top bar: Date & day */}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 14,
+                zIndex: 1,
+              }}
+            >
+              <div
+                style={{
+                  alignSelf: "flex-start",
+                  padding: "12px 26px",
+                  borderRadius: 999,
+                  border: "1px solid rgba(245,158,11,0.45)",
+                  backgroundColor: "rgba(245,158,11,0.12)",
+                  fontSize: 28,
+                  fontWeight: 600,
+                  color: theme.primaryColor,
+                }}
+              >
+                {asString(p.dateLabel, "आज का पंचांग")}
+              </div>
+              {!inIntro && (
+                <div
+                  style={{
+                    fontSize: 38,
+                    fontWeight: 700,
+                    color: theme.mutedColor,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {asString(p.title, "आज का दैनिक राशिफल")}
+                </div>
+              )}
+            </div>
+
+            {/* Center Beat Content */}
+            {inIntro ? (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  textAlign: "center",
+                  gap: 36,
+                  zIndex: 1,
+                  transform: `translateY(${interpolate(intro, [0, 1], [34, 0])}px)`,
+                }}
+              >
+                <div
+                  style={{
+                    width: 220,
+                    height: 220,
+                    borderRadius: 999,
+                    border: `4px solid ${theme.primaryColor}`,
+                    backgroundColor: "rgba(245,158,11,0.12)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 112,
+                    color: theme.primaryColor,
+                  }}
+                >
+                  ॐ
+                </div>
+                <div
+                  style={{
+                    fontSize: 88,
+                    fontWeight: 800,
+                    lineHeight: 1.24,
+                    letterSpacing: "-0.01em",
+                    color: theme.textColor,
+                  }}
+                >
+                  {asString(p.title, "आज का दैनिक राशिफल")}
+                </div>
+                <div
+                  style={{
+                    fontSize: 42,
+                    fontWeight: 600,
+                    color: theme.secondaryColor,
+                    lineHeight: 1.4,
+                  }}
+                >
+                  सभी {total} राशियों का शुभ भविष्यफल
+                </div>
+                {asString(p.panchangLine) && (
+                  <div
+                    style={{
+                      marginTop: 12,
+                      padding: "22px 34px",
+                      borderRadius: 24,
+                      backgroundColor: theme.surfaceColor,
+                      border: "1px solid rgba(245,158,11,0.28)",
+                      fontSize: 30,
+                      color: theme.mutedColor,
+                      lineHeight: 1.45,
+                    }}
+                  >
+                    {asString(p.panchangLine)}
+                  </div>
+                )}
+              </div>
+            ) : isPayoff ? (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 38,
+                  zIndex: 1,
+                  transform: `scale(${interpolate(payoffSpring, [0, 1], [0.94, 1])})`,
+                  opacity: payoffSpring,
+                }}
+              >
+                <div
+                  style={{
+                    padding: "56px 52px",
+                    borderRadius: 36,
+                    backgroundColor: theme.surfaceColor,
+                    border: `2px solid ${theme.primaryColor}`,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 28,
+                    textAlign: "center",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 34,
+                      fontWeight: 700,
+                      color: theme.primaryColor,
+                      letterSpacing: "0.06em",
+                    }}
+                  >
+                    ✦ {asString(p.upayTitle, "आज का महाउपाय")} ✦
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 48,
+                      fontWeight: 700,
+                      lineHeight: 1.52,
+                      color: theme.textColor,
+                    }}
+                  >
+                    {asString(p.upayText)}
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    padding: "36px 40px",
+                    borderRadius: 28,
+                    backgroundColor: theme.primaryColor,
+                    color: "#0d0b0a",
+                    fontSize: 38,
+                    fontWeight: 800,
+                    lineHeight: 1.42,
+                    textAlign: "center",
+                  }}
+                >
+                  {asString(p.closingCta)}
+                </div>
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 40,
+                  zIndex: 1,
+                }}
+              >
+                {/* 12-Rashi Progress Strip */}
+                <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
+                  {rashiyan.map((_, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        flex: idx === activeIdx ? 2.4 : 1,
+                        height: 10,
+                        borderRadius: 999,
+                        backgroundColor:
+                          idx === activeIdx
+                            ? theme.primaryColor
+                            : idx < activeIdx
+                              ? "rgba(245,158,11,0.55)"
+                              : "rgba(255,250,240,0.16)",
+                      }}
+                    />
+                  ))}
+                </div>
+
+                {/* Emblem + Rashi Name */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 24,
+                    opacity: cardEnter,
+                    transform: `translateY(${interpolate(cardEnter, [0, 1], [32, 0])}px)`,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 210,
+                      height: 210,
+                      borderRadius: 999,
+                      backgroundColor: "rgba(245,158,11,0.14)",
+                      border: `4px solid ${theme.primaryColor}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 108,
+                      color: theme.primaryColor,
+                    }}
+                  >
+                    {currentRashi.symbol}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: 78,
+                      fontWeight: 800,
+                      color: theme.textColor,
+                      lineHeight: 1.25,
+                      textAlign: "center",
+                    }}
+                  >
+                    {currentRashi.rashi}
+                  </div>
+                </div>
+
+                {/* Prediction Card */}
+                <div
+                  style={{
+                    padding: "52px 48px",
+                    borderRadius: 34,
+                    backgroundColor: theme.surfaceColor,
+                    border: "1px solid rgba(245,158,11,0.34)",
+                    fontSize: 46,
+                    fontWeight: 600,
+                    lineHeight: 1.56,
+                    color: theme.textColor,
+                    textAlign: "center",
+                    opacity: cardEnter,
+                    transform: `translateY(${interpolate(cardEnter, [0, 1], [44, 0])}px)`,
+                  }}
+                >
+                  {currentRashi.prediction}
+                </div>
+
+                {/* Auspicious Trio Pills */}
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 20,
+                    opacity: cardEnter,
+                    transform: `translateY(${interpolate(cardEnter, [0, 1], [28, 0])}px)`,
+                  }}
+                >
+                  {[
+                    { label: "शुभ रंग", value: currentRashi.luckyColor },
+                    { label: "शुभ अंक", value: currentRashi.luckyNumber },
+                    { label: "भाग्य", value: currentRashi.rating },
+                  ].map((pill) => (
+                    <div
+                      key={pill.label}
+                      style={{
+                        flex: 1,
+                        padding: "26px 18px",
+                        borderRadius: 24,
+                        backgroundColor: "rgba(245,158,11,0.1)",
+                        border: "1px solid rgba(245,158,11,0.3)",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "center",
+                        gap: 8,
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: 26,
+                          fontWeight: 600,
+                          color: theme.mutedColor,
+                        }}
+                      >
+                        {pill.label}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 38,
+                          fontWeight: 800,
+                          color: theme.primaryColor,
+                        }}
+                      >
+                        {pill.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Footer line */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                fontSize: 26,
+                color: theme.mutedColor,
+                zIndex: 1,
+              }}
+            >
+              <span>{inIntro ? "मेष से मीन तक" : asString(p.panchangLine)}</span>
+              <span style={{ fontFamily: MONO_STACK, color: theme.primaryColor }}>
+                {inIntro ? `12 राशियाँ` : isPayoff ? `ॐ` : `${activeIdx + 1}/${total}`}
+              </span>
+            </div>
+
+            <RetentionChrome
+              accent={theme.primaryColor}
+              muted={theme.mutedColor}
+              beatLabel={hindiBeatLabel}
+              progress={progress}
+              width={width}
+            />
           </AbsoluteFill>
         );
       }

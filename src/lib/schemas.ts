@@ -95,6 +95,7 @@ export const TemplateLayoutSchema = z.enum([
   "ambient-focus-loop",
   "countdown-top-3",
   "explainer-slide-16x9",
+  "daily-rashifal-hindi",
   "custom-layers",
 ]);
 export type TemplateLayout = z.infer<typeof TemplateLayoutSchema>;

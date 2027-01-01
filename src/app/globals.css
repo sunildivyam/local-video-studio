@@ -33,8 +33,9 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-inter), var(--font-noto-devanagari), "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-devanagari: var(--font-noto-devanagari), "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", sans-serif;
 }
 
 html,

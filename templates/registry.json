@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T16:10:00.000Z",
+  "updatedAt": "2027-01-01T07:00:00.000Z",
   "templates": [
     {
       "id": "mini-explainer-ai",
@@ -141,6 +141,20 @@
       "fps": 30,
       "durationInSeconds": 45,
       "manifestPath": "./templates/presets/explainer-slide-16x9.json"
+    },
+    {
+      "id": "daily-rashifal-hindi",
+      "name": "दैनिक राशिफल (Daily Rashifal — Hindi)",
+      "description": "सभी 12 राशियों का हिंदी दैनिक राशिफल — 3-बीट वर्टिकल शॉर्ट्स (शुभ आरंभ → राशि-दर-राशि भविष्यफल → आज का महाउपाय)।",
+      "category": "Rashifal · Hindi",
+      "source": "preset",
+      "layout": "daily-rashifal-hindi",
+      "aspectRatio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInSeconds": 60,
+      "manifestPath": "./templates/presets/daily-rashifal-hindi.json"
     }
   ]
 }

@@ -54,6 +54,17 @@ function serializeDefaultFieldValue(field: TemplateField, raw: unknown): string 
           if (typeof item === "string") return item;
           if (item && typeof item === "object") {
             const obj = item as Record<string, unknown>;
+            if (typeof obj.rashi === "string") {
+              return [
+                obj.rashi,
+                String(obj.prediction ?? ""),
+                String(obj.luckyColor ?? ""),
+                String(obj.luckyNumber ?? ""),
+                String(obj.rating ?? ""),
+              ]
+                .filter((part, idx) => idx < 2 || part.length > 0)
+                .join(" | ");
+            }
             if (typeof obj.label === "string" && obj.value !== undefined) {
               return `${obj.label}: ${String(obj.value)}`;
             }
@@ -74,6 +85,21 @@ function serializeDefaultFieldValue(field: TemplateField, raw: unknown): string 
   if (typeof raw === "number" || typeof raw === "boolean") return String(raw);
   return "";
 }
+
+const RASHI_SYMBOLS = [
+  "♈",
+  "♉",
+  "♊",
+  "♋",
+  "♌",
+  "♍",
+  "♎",
+  "♏",
+  "♐",
+  "♑",
+  "♒",
+  "♓",
+];
 
 function parseFieldValuesToInputProps(
   template: TemplateManifest,
@@ -103,6 +129,18 @@ function parseFieldValuesToInputProps(
           return {
             title: (title ?? line).trim(),
             detail: rest.join("—").trim(),
+          };
+        });
+      } else if (field.key === "rashiyan") {
+        result[field.key] = lines.map((line, idx) => {
+          const parts = line.split("|").map((s) => s.trim());
+          return {
+            rashi: parts[0] || `राशि ${idx + 1}`,
+            symbol: RASHI_SYMBOLS[idx % RASHI_SYMBOLS.length],
+            prediction: parts[1] || "",
+            luckyColor: parts[2] || "सुनहरा",
+            luckyNumber: parts[3] || String((idx % 9) + 1),
+            rating: parts[4] || "4/5",
           };
         });
       } else {

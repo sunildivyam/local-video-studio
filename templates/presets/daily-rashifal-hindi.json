@@ -1,0 +1,183 @@
+{
+  "id": "daily-rashifal-hindi",
+  "name": "दैनिक राशिफल (Daily Rashifal — Hindi)",
+  "description": "सभी 12 राशियों का हिंदी दैनिक राशिफल — 3-बीट वर्टिकल शॉर्ट्स (शुभ आरंभ → राशि-दर-राशि भविष्यफल → आज का महाउपाय)।",
+  "category": "Rashifal · Hindi",
+  "source": "preset",
+  "layout": "daily-rashifal-hindi",
+  "aspectRatio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInSeconds": 60,
+  "theme": {
+    "backgroundColor": "#0d0b0a",
+    "surfaceColor": "#1a1410",
+    "primaryColor": "#f59e0b",
+    "secondaryColor": "#fb923c",
+    "textColor": "#fffaf0",
+    "mutedColor": "#d6c5ad"
+  },
+  "beats": {
+    "hookEndSeconds": 4,
+    "coreEndSeconds": 52
+  },
+  "fields": [
+    {
+      "key": "title",
+      "label": "शीर्षक (Title)",
+      "type": "text",
+      "required": true,
+      "defaultValue": "आज का दैनिक राशिफल"
+    },
+    {
+      "key": "dateLabel",
+      "label": "दिनांक व वार (Date & Day)",
+      "type": "text",
+      "required": true,
+      "defaultValue": "1 जनवरी 2027 · शुक्रवार"
+    },
+    {
+      "key": "panchangLine",
+      "label": "पंचांग / शुभ मुहूर्त (Optional)",
+      "type": "text",
+      "required": false,
+      "defaultValue": "सूर्योदय: 07:14 AM · शुभ मुहूर्त: दोपहर 12:04 – 12:46"
+    },
+    {
+      "key": "rashiyan",
+      "label": "सभी 12 राशियों का राशिफल (प्रति पंक्ति: राशि | भविष्यफल | शुभ रंग | शुभ अंक | भाग्य)",
+      "type": "list",
+      "required": true,
+      "helperText": "मेष से मीन तक 12 राशियाँ। पाइप (|) से अलग करें या JSON ऑब्जेक्ट { rashi, symbol, prediction, luckyColor, luckyNumber, rating } भेजें।"
+    },
+    {
+      "key": "upayTitle",
+      "label": "उपाय शीर्षक (Upay Title)",
+      "type": "text",
+      "required": true,
+      "defaultValue": "आज का महाउपाय"
+    },
+    {
+      "key": "upayText",
+      "label": "आज का उपाय (Upay)",
+      "type": "multiline",
+      "required": true,
+      "defaultValue": "प्रातः सूर्य देव को तांबे के लोटे से जल अर्पित करें और ‘ॐ सूर्याय नमः’ का 11 बार जाप करें।"
+    },
+    {
+      "key": "closingCta",
+      "label": "समापन संदेश (Closing CTA)",
+      "type": "text",
+      "required": true,
+      "defaultValue": "अपनी राशि कमेंट करें और रोज़ाना राशिफल के लिए सब्सक्राइब करें!"
+    }
+  ],
+  "layers": [],
+  "defaultProps": {
+    "title": "आज का दैनिक राशिफल",
+    "dateLabel": "1 जनवरी 2027 · शुक्रवार",
+    "panchangLine": "सूर्योदय: 07:14 AM · शुभ मुहूर्त: दोपहर 12:04 – 12:46",
+    "rashiyan": [
+      {
+        "rashi": "मेष राशि",
+        "symbol": "♈",
+        "prediction": "आत्मविश्वास में वृद्धि होगी। कार्यक्षेत्र में नई जिम्मेदारी और रुके हुए धन की प्राप्ति के योग हैं।",
+        "luckyColor": "लाल",
+        "luckyNumber": "9",
+        "rating": "4/5"
+      },
+      {
+        "rashi": "वृषभ राशि",
+        "symbol": "♉",
+        "prediction": "परिवार में सुख-शांति रहेगी। आर्थिक स्थिति मजबूत होगी, अनावश्यक खर्चों से बचकर चलें।",
+        "luckyColor": "सफेद",
+        "luckyNumber": "6",
+        "rating": "4/5"
+      },
+      {
+        "rashi": "मिथुन राशि",
+        "symbol": "♊",
+        "prediction": "रचनात्मक कार्यों में सफलता मिलेगी। नए संपर्कों से भविष्य में लाभ के अवसर खुलेंगे।",
+        "luckyColor": "हरा",
+        "luckyNumber": "5",
+        "rating": "4.5/5"
+      },
+      {
+        "rashi": "कर्क राशि",
+        "symbol": "♋",
+        "prediction": "मन शांत रखें और जल्दबाजी में बड़े निर्णय न लें। जीवनसाथी का पूरा सहयोग प्राप्त होगा।",
+        "luckyColor": "क्रीम",
+        "luckyNumber": "2",
+        "rating": "3.5/5"
+      },
+      {
+        "rashi": "सिंह राशि",
+        "symbol": "♌",
+        "prediction": "मान-सम्मान में वृद्धि होगी। नेतृत्व क्षमता की सराहना होगी और यात्रा सुखद रहेगी।",
+        "luckyColor": "सुनहरा",
+        "luckyNumber": "1",
+        "rating": "5/5"
+      },
+      {
+        "rashi": "कन्या राशि",
+        "symbol": "♍",
+        "prediction": "कार्यों में योजनाबद्ध ढंग से आगे बढ़ें। सेहत का ध्यान रखें और नियमित दिनचर्या अपनाएं।",
+        "luckyColor": "नीला",
+        "luckyNumber": "5",
+        "rating": "3.5/5"
+      },
+      {
+        "rashi": "तुला राशि",
+        "symbol": "♎",
+        "prediction": "दांपत्य जीवन में मधुरता बढ़ेगी। व्यापार में साझेदारी से अच्छा मुनाफा मिलने के संकेत हैं।",
+        "luckyColor": "गुलाबी",
+        "luckyNumber": "7",
+        "rating": "4.5/5"
+      },
+      {
+        "rashi": "वृश्चिक राशि",
+        "symbol": "♏",
+        "prediction": "धैर्य और विवेक से कठिन कार्य भी पूरे होंगे। गुप्त शत्रुओं से सतर्क रहने की आवश्यकता है।",
+        "luckyColor": "मैरून",
+        "luckyNumber": "8",
+        "rating": "3.5/5"
+      },
+      {
+        "rashi": "धनु राशि",
+        "symbol": "♐",
+        "prediction": "भाग्य का पूरा साथ मिलेगा। शिक्षा, करियर और आध्यात्मिक कार्यों में उत्तम प्रगति होगी।",
+        "luckyColor": "पीला",
+        "luckyNumber": "3",
+        "rating": "5/5"
+      },
+      {
+        "rashi": "मकर राशि",
+        "symbol": "♑",
+        "prediction": "मेहनत का मीठा फल मिलेगा। संपत्ति या वाहन से जुड़ी कोई अच्छी खबर मिल सकती है।",
+        "luckyColor": "स्लेटी",
+        "luckyNumber": "4",
+        "rating": "4/5"
+      },
+      {
+        "rashi": "कुंभ राशि",
+        "symbol": "♒",
+        "prediction": "मित्रों के साथ समय अच्छा बीतेगा। नई तकनीक या कौशल सीखने का उत्तम अवसर प्राप्त होगा।",
+        "luckyColor": "आसमानी",
+        "luckyNumber": "8",
+        "rating": "4/5"
+      },
+      {
+        "rashi": "मीन राशि",
+        "symbol": "♓",
+        "prediction": "आर्थिक मामलों में सकारात्मक बदलाव आएंगे। संतान पक्ष से शुभ समाचार मिलने से मन प्रसन्न होगा।",
+        "luckyColor": "केसरिया",
+        "luckyNumber": "3",
+        "rating": "4.5/5"
+      }
+    ],
+    "upayTitle": "आज का महाउपाय",
+    "upayText": "प्रातः सूर्य देव को तांबे के लोटे से जल अर्पित करें और ‘ॐ सूर्याय नमः’ का 11 बार जाप करें।",
+    "closingCta": "अपनी राशि कमेंट करें और रोज़ाना राशिफल के लिए सब्सक्राइब करें!"
+  }
+}
